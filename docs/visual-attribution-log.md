@@ -4,6 +4,20 @@
 
 ---
 
+## GRIMHEX (Yela Asteroid Belt — Crusader)
+
+| Filename | Source | URL | License | Accessed | Notes |
+|----------|--------|-----|---------|----------|-------|
+| `Star_Citizen_-_GrimHEX_close-up.png` (Prototyp: `hero-grimhex-closeup.webp`, `approach-grimhex-crop.webp`) | Star Citizen Tools Wiki — Aelanna Tesla | https://starcitizen.tools/File:Star_Citizen_-_GrimHEX_close-up.png | CC BY-NC-SA 2.0 | 2026-12-08 | Echter In-Game-Screenshot, Alpha 2.6.3; Station und Landepads im Asteroiden. Nur nicht-kommerziell nutzbar. Original: Flickr https://www.flickr.com/photos/aelannatesla/34314286814/ |
+| `GrimHex1.jpg` (Prototyp: `concourse-rsi.webp`) | Roberts Space Industries / Cloud Imperium Games | https://robertsspaceindustries.com/media/8kdx8yfj23optr/source/GrimHex1.jpg | © Cloud Imperium Games | 2026-12-08 | Concourse mit „WELCOME TO GRIM HEX"-Billboard |
+| `Star_Citizen_-_GrimHEX.png` (Prototyp: `fotospot-korridor.webp`) | Star Citizen Tools Wiki — Aelanna Tesla | https://starcitizen.tools/File:Star_Citizen_-_GrimHEX.png | CC BY-NC-SA 2.0 | 2026-12-08 | Echter In-Game-Screenshot, Alpha 2.6.3; Halle mit HEX-Billboard und roten Neonleisten. Nur nicht-kommerziell nutzbar. Original: Flickr https://www.flickr.com/photos/aelannatesla/34314426284/ |
+| `GrimHEX_Bar_Main_Area.jpg` (Prototyp: `bar-old38.webp`) | Star Citizen Tools Wiki — T00dled00 | https://starcitizen.tools/File:GrimHEX_Bar_Main_Area.jpg | CC BY-SA | 2026-12-08 | Bar Old '38; eigenes Werk, 2020-01-06 |
+| `grimhex.webp` (bestehend, `public/images/yela/grimhex.webp`) | Unbekannt | — | Unbekannt — NICHT als CC-Bild ausgeben | 2026-12-08 | Provenienz unbekannt (Bulk-Commit de8c2e6 ohne Quellenangabe); 1200×338, für Hero ungeeignet. Lizenz ungeklärt. |
+
+Hinweis: Die Seite `src/pages/stanton/crusader/grimhex.mdx` verlinkt die Bilder extern statt sie lokal abzulegen — Wiki-Bilder als 1280-px-WebP-Thumbnails von media.starcitizen.tools, das Concourse-Bild direkt von robertsspaceindustries.com. Es liegen keine Bilddateien unter `public/images/grimhex/` im Repo. Kein verifiziertes Bild zeigt Yela im selben Frame wie die Station.
+
+---
+
 ## WALA (ArcCorp Moon — Stanton 3b)
 
 | Filename | Source | URL | License | Accessed | Notes |
@@ -62,5 +76,5 @@
 
 ---
 
-*License Note: All Star Citizen Tools Wiki images are licensed under CC BY-SA 3.0. Attribution: Star Citizen Tools Wiki (starcitizen.tools).*
-*Last updated: 2025-01-09 — Research session: CLI direct downloads via curl from wiki.*
+*License Note: Star Citizen Tools Wiki images do NOT share a single license — each file page states its own license; the license is listed per file in the tables above. Correction 2026-12-08 (GrimHEX): Aelanna Tesla images are CC BY-NC-SA 2.0 (non-commercial only); T00dled00 images are CC BY-SA; RSI/CIG images are © Cloud Imperium Games, not CC. Attribution: Star Citizen Tools Wiki (starcitizen.tools). Star Citizen © Cloud Imperium Games.*
+*Last updated: 2026-12-08 — GrimHEX section added and license note corrected; earlier entries unchanged.*
