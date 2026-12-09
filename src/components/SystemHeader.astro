@@ -7,7 +7,7 @@ interface Props {
   planet: string;
   region: string;
   title: string;
-  type: 'natural-wonder' | 'easter-egg' | 'urban-sight' | 'technical' | 'photo-spot' | 'anomaly' | 'hidden-find' | 'mystery' | 'abandoned-site' | 'observation-point';
+  type?: 'natural-wonder' | 'easter-egg' | 'urban-sight' | 'technical' | 'photo-spot' | 'anomaly' | 'hidden-find' | 'mystery' | 'abandoned-site' | 'observation-point';
 }
 
 const { system, planet, region, title, type } = Astro.props;
@@ -59,7 +59,9 @@ const crumbs: Crumb[] = [
         <span class="system-header__edition">{system} Edition</span>
         <Breadcrumb crumbs={crumbs} title={title} />
       </div>
-      <div class="system-header__badge"><POIBadge type={type} /></div>
+      {type && (
+        <div class="system-header__badge"><POIBadge type={type} /></div>
+      )}
     </div>
   </div>
 </header>
@@ -152,6 +154,6 @@ const crumbs: Crumb[] = [
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.95);
   }
 </style>

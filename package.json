@@ -11,8 +11,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "build:od": "astro build && node scripts/inline-pages.js",
+    "check:links": "node scripts/check-links.mjs",
     "sync:tokens": "node scripts/sync-tokens.js",
-    "test:scripts": "node --test scripts/inline-pages.test.js scripts/sync-tokens.test.js",
+    "test:scripts": "node --test scripts/inline-pages.test.js scripts/sync-tokens.test.js scripts/check-links.test.js",
     "type-check": "astro check"
   },
   "dependencies": {

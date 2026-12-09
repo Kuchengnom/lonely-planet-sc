@@ -524,7 +524,7 @@ const POIS = [
           mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => closeMobileMenu(false));
           });
-          window.matchMedia('(min-width: 861px)').addEventListener('change', event => {
+          window.matchMedia('(min-width: 1281px)').addEventListener('change', event => {
             if (event.matches) closeMobileMenu(false);
           });
         })();
@@ -1114,6 +1114,9 @@ const POIS = [
   .hero__route-action { padding-right: var(--space-4); color: rgba(255,255,255,0.8); font-family: var(--font-display); font-size: 0.625rem; font-weight: var(--font-weight-bold); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
   .hero__route-action span { color: #f5c518; font-size: 1rem; }
   .hero__route:hover, .hero__route:focus-visible { background: rgba(26, 65, 150, 0.92); }
+  /* Per-system hover: Stanton stays blue, Pyro goes red-orange, Nyx teal. */
+  .hero__route--pyro:hover, .hero__route--pyro:focus-visible { background: rgba(194, 65, 12, 0.92); }
+  .hero__route--nyx:hover, .hero__route--nyx:focus-visible { background: rgba(15, 118, 110, 0.92); }
   .hero__route:hover img, .hero__route:focus-visible img { opacity: 1; transform: scale(1.06); }
   .hero__route:focus-visible { outline: 3px solid #f5c518; outline-offset: 3px; }
 
@@ -1214,7 +1217,7 @@ const POIS = [
   .edition-card--stanton .edition-card__thumb { background: linear-gradient(160deg, #1e3a5c 0%, #0d1f35 55%, #040c18 100%); }
   .edition-card--pyro    .edition-card__thumb { background: linear-gradient(160deg, #3a1a0a 0%, #1e0d04 55%, #0a0400 100%); }
   .edition-card--castra   .edition-card__thumb { background: linear-gradient(160deg, #0a2a1a 0%, #051510 55%, #020a06 100%); }
-  .edition-card--nyx     .edition-card__thumb { background: linear-gradient(160deg, #1a1a2e 0%, #0d0d1e 55%, #050510 100%); }
+  .edition-card--nyx     .edition-card__thumb { background: linear-gradient(160deg, #0f766e 0%, #134e4a 55%, #042f2e 100%); }
 
   .edition-card__cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -1227,7 +1230,7 @@ const POIS = [
   .edition-card--stanton .edition-card__planet { background: radial-gradient(circle at 30% 30%, #4a8be5, #1a3a6c, #040c18); box-shadow: inset -14px -10px 35px rgba(0,0,0,0.8), 0 0 50px rgba(58,123,213,0.25); }
   .edition-card--pyro    .edition-card__planet { background: radial-gradient(circle at 30% 30%, #e55a1a, #8b2500, #1a0500); box-shadow: inset -14px -10px 35px rgba(0,0,0,0.7), 0 0 60px rgba(229,90,26,0.35); }
   .edition-card--castra   .edition-card__planet { background: radial-gradient(circle at 30% 30%, #2aaa6a, #0d5530, #020f08); box-shadow: inset -14px -10px 35px rgba(0,0,0,0.7), 0 0 50px rgba(42,170,106,0.2); }
-  .edition-card--nyx     .edition-card__planet { background: radial-gradient(circle at 30% 30%, #7a4aaa, #3a1a5c, #0a0518); box-shadow: inset -14px -10px 35px rgba(0,0,0,0.8), 0 0 50px rgba(122,74,170,0.2); }
+  .edition-card--nyx     .edition-card__planet { background: radial-gradient(circle at 30% 30%, #2dd4bf, #0f766e, #042f2e); box-shadow: inset -14px -10px 35px rgba(0,0,0,0.8), 0 0 50px rgba(45,212,191,0.25); }
 
   .edition-card__overlay {
     position: absolute; inset: 0;
@@ -2061,6 +2064,32 @@ const POIS = [
     .poi-card--lead .poi-card__body { padding: var(--space-4) var(--space-5) var(--space-5); gap: var(--space-2); }
     .poi-card--lead .poi-card__name { font-size: 1rem; }
     .poi-card--lead .poi-card__desc { max-width: none; font-size: 0.8125rem; }
+  }
+
+  /*
+   * Header drawer breakpoint: the desktop header content (brand + 5 left
+   * links + Contribute/Community, all nowrap) measures ~1205px wide, so it
+   * overflows every viewport below ~1253px. Below 1280px the desktop nav
+   * hides and the hamburger takes over; above it the 1280px container
+   * fits the full nav. Placed before the 860px block so its 60px header
+   * height / 60px dialog inset still win on small screens.
+   */
+  @media (max-width: 1280px) {
+    .site-header__nav-left,
+    .site-header__nav-right { display: none; }
+    .mobile-nav__toggle { display: inline-flex; margin-left: auto; }
+    .mobile-nav {
+      inset: 64px 0 0;
+      width: 100%;
+      max-width: none;
+      height: calc(100dvh - 64px);
+      max-height: none;
+      margin: 0;
+      padding: var(--space-6);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    :global(body.mobile-nav-open) { overflow: hidden; }
   }
 
   @media (max-width: 860px) {
