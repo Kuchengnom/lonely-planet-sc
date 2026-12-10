@@ -1,0 +1,140 @@
+---
+/**
+ * Shared site footer, used by POILayout, PlanetLayout and TourLayout.
+ *
+ * `next` is a real "next stop" link (derived from the curated orderings in
+ * src/config/next-stops.ts). When there is no next stop for this page, the
+ * footer shows the `backHref`/`backLabel` link instead — never a fake
+ * next destination.
+ */
+interface NextStop {
+  href: string;
+  title: string;
+  kicker: string;
+}
+
+interface Props {
+  next?: NextStop | null;
+  backHref: string;
+  backLabel: string;
+}
+
+const { next = null, backHref, backLabel } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+{next ? (
+  <nav class="next-stop" aria-label="Next stop">
+    <a href={next.href} class="next-stop__link">
+      <span class="next-stop__kicker">{next.kicker}</span>
+      <span class="next-stop__title">{next.title} <span aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+) : (
+  <nav class="next-stop next-stop--back" aria-label="Back">
+    <a href={backHref} class="next-stop__link">
+      <span class="next-stop__kicker">Where to next</span>
+      <span class="next-stop__title">{backLabel} <span aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+)}
+
+<footer class="site-footer">
+  <div class="site-footer__inner container mx-auto px-6">
+    <p class="site-footer__wordmark">Lonely Planet — Star Citizen</p>
+    <nav class="site-footer__nav" aria-label="Site">
+      <a href={`${base}stanton/`}>Stanton</a>
+      <a href={`${base}pyro/`}>Pyro</a>
+      <a href={`${base}nyx/`}>Nyx</a>
+      <a href={`${base}tours/`}>Guided Tours</a>
+      <a href={`${base}phds/`}>Hidden Places</a>
+      <a href={base}>Home</a>
+    </nav>
+    <p class="site-footer__attribution">
+      Star Citizen © Cloud Imperium Games. Unofficial fan guide — not
+      affiliated with Cloud Imperium Games or Roberts Space Industries.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .next-stop {
+    border-top: 1px solid var(--color-neutral-200);
+    background: var(--color-primary-50);
+  }
+
+  .next-stop__link {
+    display: block;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .next-stop__link:hover .next-stop__title {
+    color: var(--color-primary-700);
+  }
+
+  .next-stop__kicker {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary-600);
+    margin-bottom: 0.25rem;
+  }
+
+  .next-stop__title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-neutral-900);
+  }
+
+  .site-footer {
+    background: var(--color-primary-900);
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .site-footer__inner {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .site-footer__wordmark {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .site-footer__nav a {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .site-footer__nav a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer__attribution {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    max-width: 60ch;
+  }
+</style>

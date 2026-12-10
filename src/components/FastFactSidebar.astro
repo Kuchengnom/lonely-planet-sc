@@ -11,10 +11,14 @@ interface Props {
 }
 
 const { rating, vibe, difficulty, required_gear, showAttribution = true } = Astro.props;
-// Parse coordinates string "x, y, z" into numbers for CoordinateDisplay
+// Parse coordinates string "x, y, z" (comma- or slash-separated) into numbers
+// for CoordinateDisplay. Returns null when the string is prose directions
+// rather than three numbers — callers must not render fake 0/0/0 coordinates.
 const parseCoordinates = (coords: string) => {
-  const parts = coords.split(',').map(s => parseFloat(s.trim()));
-  return parts.length === 3 ? { x: parts[0], y: parts[1], z: parts[2] } : { x: 0, y: 0, z: 0 };
+  const parts = coords.split(/[,/]/).map(s => parseFloat(s.trim()));
+  return parts.length === 3 && parts.every(n => Number.isFinite(n))
+    ? { x: parts[0], y: parts[1], z: parts[2] }
+    : null;
 };
 
 const DIFFICULTY_COLORS = {
@@ -56,14 +60,22 @@ const coords = parseCoordinates(Astro.props.coordinates);
       <span class="fact-label">Gear</span>
       <span class="fact-value">{required_gear.join(', ')}</span>
     </div>
+    {!coords && (
+      <div class="fact-row fact-row--location">
+        <span class="fact-label">Location</span>
+        <span class="fact-value fact-value--prose">{Astro.props.coordinates}</span>
+      </div>
+    )}
   </div>
 
-  <CoordinateDisplay
-    x={coords.x}
-    y={coords.y}
-    z={coords.z}
-    showAttribution={showAttribution}
-  />
+  {coords ? (
+    <CoordinateDisplay
+      x={coords.x}
+      y={coords.y}
+      z={coords.z}
+      showAttribution={showAttribution}
+    />
+  ) : null}
 </aside>
 
 <style>
@@ -110,6 +122,16 @@ const coords = parseCoordinates(Astro.props.coordinates);
     font-weight: 700;
     color: var(--color-neutral-800);
     text-align: right;
+  }
+
+  .fact-row--location {
+    align-items: flex-start;
+  }
+
+  .fact-value--prose {
+    font-weight: 400;
+    text-align: left;
+    line-height: 1.5;
   }
 
   .fact-stars {

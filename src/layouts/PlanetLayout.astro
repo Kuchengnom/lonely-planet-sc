@@ -1,9 +1,13 @@
 ---
 import '../styles/global.css';
+import { getSystemTheme } from '../config/system-themes';
+import { SYSTEM_OVERVIEWS } from '../config/next-stops';
 import SystemHeader from '../components/SystemHeader.astro';
 import Button from '../components/Button.astro';
 import VitalStats from '../components/VitalStats.astro';
 import ExplorerView from '../components/ExplorerView.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BackToTop from '../components/BackToTop.astro';
 
 interface Frontmatter {
   title: string;
@@ -31,6 +35,8 @@ const {
   getting_there, region, explorer_author, explorer_note,
 } = Astro.props.frontmatter;
 
+const theme = getSystemTheme(system);
+
 const base = import.meta.env.BASE_URL + (import.meta.env.BASE_URL.endsWith('/') ? '' : '/');
 const heroUrl = hero_image && !hero_image.startsWith('http')
   ? `${base}${hero_image.startsWith('/') ? hero_image.slice(1) : hero_image}`
@@ -43,10 +49,25 @@ const facts = [
   ['Ship class', vitals_ship?.split('—')[0]],
 ].filter(([, v]) => v).map(([l, v]) => [l, v.trim()]);
 
+// Next stop: on a system overview page, the next system in homepage order
+// (Stanton → Pyro → Nyx). Planet pages have no next stop — the footer
+// links back to their system overview instead.
+const overview = SYSTEM_OVERVIEWS.find((s) => s.theme === theme) ?? SYSTEM_OVERVIEWS[0];
+const overviewHref = `${base}${overview.path}`;
+const currentPath = Astro.url.pathname.replace(base, '').replace(/^\/+/, '');
+const isOverview = currentPath === overview.path;
+const nextSystemIdx = SYSTEM_OVERVIEWS.findIndex((s) => s.theme === theme) + 1;
+const nextSystem = isOverview && nextSystemIdx < SYSTEM_OVERVIEWS.length
+  ? SYSTEM_OVERVIEWS[nextSystemIdx]
+  : null;
+const nextStop = nextSystem
+  ? { href: `${base}${nextSystem.path}`, title: `${nextSystem.label} — the next system`, kicker: 'Next stop' }
+  : null;
+
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-system={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,7 +80,6 @@ const facts = [
       planet=""
       region=""
       title={title}
-      type="urban-sight"
     />
 
     <div class="planet-hero">
@@ -83,7 +103,7 @@ const facts = [
 
         <main class="page-main">
           <p class="main-lead">{lead}</p>
-          <h2 class="main-section-heading" id="sights">Sights &amp; Highlights</h2>
+          <h2 class="main-section-heading section-heading" id="sights">Sights &amp; Highlights</h2>
           <div class="main-attractions">
             <slot />
           </div>
@@ -114,6 +134,13 @@ const facts = [
 
       </div>
     </div>
+
+    <SiteFooter
+      next={nextStop}
+      backHref={overviewHref}
+      backLabel={`Back to the ${overview.label} overview`}
+    />
+    <BackToTop />
   </body>
 </html>
 
@@ -138,7 +165,7 @@ const facts = [
   .planet-hero__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 55%, rgba(0, 0, 0, 0.25) 100%);
+    background: linear-gradient(to top, color-mix(in srgb, var(--color-primary-900) 55%, black) 0%, rgba(0, 0, 0, 0.1) 55%, rgba(0, 0, 0, 0.25) 100%);
   }
 
   .planet-hero__text {
@@ -230,11 +257,11 @@ const facts = [
 
   .main-section-heading {
     font-family: var(--font-display);
-    font-size: 0.625rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: var(--color-primary-600);
+    color: var(--color-primary-700);
     margin: 0 0 0.875rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-neutral-200);
@@ -253,7 +280,7 @@ const facts = [
     flex-direction: column;
     gap: 0.875rem;
     position: sticky;
-    top: 1rem;
+    top: 4.5rem;
     align-self: start;
   }
 
@@ -270,7 +297,7 @@ const facts = [
 
   .sidebar-card__label {
     font-family: var(--font-display);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -290,7 +317,7 @@ const facts = [
 
   @media (max-width: 768px) {
     .planet-hero {
-      height: 480px;
+      height: 420px;
       margin: var(--space-2) var(--space-2) 0;
     }
 

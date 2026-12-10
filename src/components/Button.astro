@@ -1,5 +1,5 @@
 ---
-type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'glass'
+type Variant = 'primary' | 'dark' | 'secondary' | 'outline' | 'ghost' | 'glass'
 type Size = 'small' | 'medium' | 'large'
 
 interface Props {
@@ -19,7 +19,8 @@ const sizeConfig = {
 }
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'background: var(--color-ink); color: var(--color-white); border: none;',
+  primary: 'background: var(--color-primary-600); color: var(--color-white); border: none;',
+  dark: 'background: var(--color-ink); color: var(--color-white); border: none;',
   glass: 'background: rgba(52, 47, 65, 0.5); color: var(--color-white); border: none; backdrop-filter: blur(6px);',
   secondary: 'background: var(--color-secondary-600); color: var(--color-white); border: none;',
   outline: 'background: transparent; color: var(--color-primary-600); border: 2px solid var(--color-primary-600);',
@@ -70,7 +71,11 @@ const variantStyles: Record<Variant, string> = {
   }
 
   .button--primary:hover {
-    background: var(--color-primary-600) !important;
+    background: var(--color-primary-700) !important;
+  }
+
+  .button--dark:hover {
+    background: var(--color-neutral-900) !important;
   }
 
   .button--glass:hover {
