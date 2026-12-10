@@ -1,0 +1,486 @@
+/* ==========================================================================
+   RSI THEME — second stylesheet (preview, local only)
+   ==========================================================================
+   Aligns the guide with the Roberts Space Industries look, as a second
+   layer on top of the Lonely Planet design system:
+   - very dark blue-teal surfaces (#0A1D29 / #0F2C3E / #0B202E)
+   - one bright sky-blue accent, thin 1px borders, flat panels, no shadows
+   - chamfered buttons (HUD Button pattern), corner brackets on heroes
+     (HUD Targeting pattern), uppercase micro-labels
+   - patterns ported from 21st.dev (React components — visual reference
+     only, re-implemented here in plain CSS for Astro)
+
+   SCOPE: desktop only (min-width: 769px). Mobile keeps the light
+   Lonely Planet book look.
+   Per-system color worlds are KEPT: the system hue becomes the accent
+   on dark surfaces (Stanton = RSI sky blue, Pyro = orange, Nyx = teal)
+   instead of flattening everything to one blue.
+   Font note: 'Bai Jamjuree' is the one concrete lead from RSI's own CSS
+   (--font-family-secondary); it is an echo of RSI's type, not a verified
+   match. Loaded via <link> in the layout heads.
+
+   NOTE ON !important: Astro inlines/scopes component styles AFTER this
+   file in the document, and Button.astro sets colors via inline style,
+   so a theme layer can only win with !important. That is intentional
+   here — this file is the override layer, nothing else may use it.
+   ========================================================================== */
+
+@media (min-width: 769px) {
+  :root {
+    /* RSI dark surfaces */
+    --rsi-bg: #0a1d29;
+    --rsi-panel: #0f2c3e;
+    --rsi-panel-2: #0b202e;
+    --rsi-panel-3: #07131a;
+    --rsi-line: rgba(148, 184, 205, 0.22);
+    --rsi-line-strong: rgba(148, 184, 205, 0.38);
+    --rsi-text: #dbe7f0;
+    --rsi-muted: #8fa9bc;
+    --rsi-faint: #6b879c;
+    --rsi-accent: #54adf7; /* RSI sky blue (Stanton default) */
+    --rsi-accent-ink: #0a1d29; /* dark text on accent fills */
+    --rsi-banner: #004065;
+
+    /* RSI type: technical geometric sans for display/nav */
+    --font-display: 'Bai Jamjuree', var(--font-display);
+    --font-nav: 'Bai Jamjuree', var(--font-display);
+  }
+
+  /* Per-system accents on dark: system hue, lightened so it reads on #0A1D29 */
+  [data-system="pyro"] {
+    --rsi-accent: #fb923c;
+  }
+
+  [data-system="nyx"] {
+    --rsi-accent: #2dd4bf;
+  }
+
+  /* ── Page base ─────────────────────────────────────────────── */
+  body {
+    background-color: var(--rsi-bg) !important;
+    /* faint technical grid (Cybernetic Bento pattern), barely there */
+    background-image:
+      linear-gradient(rgba(148, 184, 205, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 184, 205, 0.045) 1px, transparent 1px) !important;
+    background-size: 48px 48px !important;
+    color: var(--rsi-text) !important;
+  }
+
+  h1, h2, h3, h4 {
+    color: #ffffff !important;
+  }
+
+  a {
+    color: var(--rsi-accent) !important;
+  }
+
+  a:hover {
+    color: #ffffff !important;
+  }
+
+  /* ── Header (guide pages) ──────────────────────────────────── */
+  .system-header.system-header {
+    background-color: var(--rsi-panel) !important;
+    border-bottom: 2px solid var(--rsi-accent) !important;
+  }
+
+  .system-header__edition {
+    color: var(--rsi-accent) !important;
+  }
+
+  .system-header .breadcrumb,
+  .system-header .breadcrumb a {
+    color: var(--rsi-muted) !important;
+  }
+
+  .system-header .breadcrumb a:hover {
+    color: #ffffff !important;
+  }
+
+  /* ── Homepage header ───────────────────────────────────────── */
+  .site-header.site-header {
+    background-color: var(--rsi-panel) !important;
+    border-bottom: 2px solid var(--rsi-accent) !important;
+  }
+
+  .site-header .site-header__link,
+  .site-header a {
+    color: #ffffff !important;
+  }
+
+  /* Homepage header CTA (Contribute pill). Smaller 6px cut: on this
+     small outline button a 10px cut reads as corner brackets, not a
+     chamfered button. */
+  /* Homepage header CTA (Contribute). Filled, not outline: a clip-path
+     chamfer on a transparent 1px outline only cuts gaps into the
+     border (no fill to show the diagonal), so the button read as
+     corner brackets. Filled accent shows the cut properly. */
+  .site-header__cta.site-header__cta {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)) !important;
+    border-radius: 0 !important;
+    background: var(--rsi-accent) !important;
+    color: var(--rsi-accent-ink) !important;
+    border: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .site-header__cta.site-header__cta:hover {
+    background: var(--rsi-accent) !important;
+    color: var(--rsi-accent-ink) !important;
+    filter: brightness(1.15) !important;
+  }
+
+  .hero__motion-toggle.hero__motion-toggle {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)) !important;
+    border-radius: 0 !important;
+    background: rgba(7, 19, 26, 0.72) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--rsi-line-strong) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    /* clear the top-right hero corner bracket (bracket ends at y=38px) */
+    top: 48px !important;
+  }
+
+  /* ── Heroes: corner brackets (HUD Targeting pattern) ───────── */
+  .poi-hero,
+  .planet-hero,
+  .tour-hero {
+    position: relative !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--rsi-line) !important;
+  }
+
+  .poi-hero::before,
+  .planet-hero::before,
+  .tour-hero::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left top / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left top / 2px 24px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right top / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right top / 2px 24px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left bottom / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left bottom / 2px 24px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right bottom / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right bottom / 2px 24px;
+    background-repeat: no-repeat;
+  }
+
+  /* Homepage hero: ::after, because the page's own ::before is the
+     dark overlay and wins the specificity tie (it loads later). */
+  .hero.hero::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left top / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left top / 2px 24px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right top / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right top / 2px 24px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left bottom / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) left bottom / 2px 24px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right bottom / 24px 2px,
+      linear-gradient(var(--rsi-accent), var(--rsi-accent)) right bottom / 2px 24px;
+    background-repeat: no-repeat;
+  }
+
+  .poi-hero__title,
+  .planet-hero__title,
+  .tour-hero__title {
+    color: #ffffff !important;
+  }
+
+  .poi-hero__subtitle,
+  .planet-hero__subtitle,
+  .tour-hero__subtitle {
+    color: #c7d8e4 !important;
+  }
+
+  .planet-hero__facts,
+  .tour-hero__facts {
+    color: var(--rsi-text) !important;
+  }
+
+  .tour-hero__kicker {
+    color: var(--rsi-accent) !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  /* ── Buttons: chamfered (HUD Button pattern) ───────────────── */
+  /* Colors are set inline by Button.astro, so the theme needs
+     !important here; clip-path makes the pill radius irrelevant. */
+  .button.button {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)) !important;
+    border-radius: 0 !important;
+    font-family: var(--font-display) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .button.button:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    filter: brightness(1.15) !important;
+  }
+
+  .button.button--primary {
+    background: var(--rsi-accent) !important;
+    color: var(--rsi-accent-ink) !important;
+    border: none !important;
+  }
+
+  .button.button--primary:hover {
+    background: var(--rsi-accent) !important;
+  }
+
+  .button.button--secondary {
+    background: transparent !important;
+    color: var(--rsi-accent) !important;
+    border: 1px solid var(--rsi-accent) !important;
+  }
+
+  .button.button--secondary:hover {
+    background: rgba(84, 173, 247, 0.12) !important;
+  }
+
+  .button.button--outline {
+    background: transparent !important;
+    color: var(--rsi-accent) !important;
+    border: 1px solid var(--rsi-accent) !important;
+  }
+
+  .button.button--outline:hover {
+    background: rgba(84, 173, 247, 0.12) !important;
+  }
+
+  .button.button--dark {
+    background: var(--rsi-panel-3) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--rsi-line-strong) !important;
+  }
+
+  .button.button--dark:hover {
+    background: var(--rsi-panel) !important;
+  }
+
+  .button.button--ghost {
+    background: transparent !important;
+    color: var(--rsi-accent) !important;
+  }
+
+  .button.button--glass {
+    background: rgba(7, 19, 26, 0.72) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--rsi-line) !important;
+  }
+
+  /* Homepage .btn variants (index.astro) */
+  .btn.btn {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)) !important;
+    border-radius: 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .btn.btn--primary {
+    background: var(--rsi-accent) !important;
+    color: var(--rsi-accent-ink) !important;
+    border: none !important;
+  }
+
+  .btn.btn--outline-white {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid var(--rsi-line-strong) !important;
+  }
+
+  .btn.btn--ghost {
+    background: transparent !important;
+    color: var(--rsi-accent) !important;
+  }
+
+  /* ── Cards & panels: flat, thin borders, no shadows ────────── */
+  .attraction.attraction,
+  .sidebar-card.sidebar-card,
+  .fast-facts.fast-facts,
+  .phds-index__card.phds-index__card,
+  .edition-card.edition-card,
+  .feature-band.feature-band {
+    background-color: var(--rsi-panel) !important;
+    border: 1px solid var(--rsi-line) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  .phds-index__card.phds-index__card:hover {
+    border-color: var(--rsi-accent) !important;
+    box-shadow: none !important;
+  }
+
+  .attraction__body,
+  .sidebar-card__body,
+  .fast-facts__list,
+  .main-lead,
+  .poi-grid__main,
+  .page-main {
+    color: var(--rsi-text) !important;
+  }
+
+  .attraction__body a,
+  .sidebar-card__body a {
+    color: var(--rsi-accent) !important;
+  }
+
+  /* Fast Facts: paper sidebar becomes a dark panel */
+  .fast-facts.fast-facts .fact-label,
+  .fact-label {
+    color: var(--rsi-muted) !important;
+  }
+
+  .fast-facts.fast-facts .fact-value,
+  .fact-value {
+    color: #ffffff !important;
+  }
+
+  .fast-facts.fast-facts .fast-facts__title,
+  .fast-facts__title {
+    color: var(--rsi-accent) !important;
+  }
+
+  /* Vital Statistics sidebar (PlanetLayout/TourLayout): paper -> dark panel */
+  .vital-stats.vital-stats {
+    background: var(--rsi-panel) !important;
+    border: 1px solid var(--rsi-line) !important;
+    border-left: 3px solid var(--rsi-accent) !important;
+    border-radius: 6px !important;
+  }
+
+  .vital-stats__title {
+    color: var(--rsi-accent) !important;
+  }
+
+  .vs-label {
+    color: var(--rsi-muted) !important;
+  }
+
+  .vs-value {
+    color: #ffffff !important;
+  }
+
+  /* ── Homepage sections: white bands -> dark ────────────────── */
+  main {
+    background-color: var(--rsi-bg) !important;
+  }
+
+  .time-planner.time-planner {
+    background: var(--rsi-bg) !important;
+    color: var(--rsi-text) !important;
+  }
+
+  .time-planner__choice {
+    background: var(--rsi-panel) !important;
+    border: 1px solid var(--rsi-line) !important;
+    color: var(--rsi-text) !important;
+  }
+
+  .time-planner__result {
+    background: var(--rsi-panel) !important;
+    border: 1px solid var(--rsi-line) !important;
+    color: var(--rsi-text) !important;
+  }
+
+  .editions.editions,
+  .poi-section.poi-section {
+    background: var(--rsi-bg) !important;
+  }
+
+  .manifesto.manifesto {
+    background: var(--rsi-panel-2) !important;
+    border-top: 1px solid var(--rsi-line) !important;
+  }
+
+  /* ── Section headings & micro-labels ───────────────────────── */
+  .section-heading {
+    color: #ffffff !important;
+  }
+
+  .sidebar-card__label,
+  .fast-facts__title,
+  .tour-hero__kicker {
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .sidebar-card__label {
+    color: var(--rsi-accent) !important;
+  }
+
+  /* ── Footer ────────────────────────────────────────────────── */
+  .site-footer.site-footer {
+    background-color: var(--rsi-panel-2) !important;
+    border-top: 1px solid var(--rsi-line) !important;
+    color: var(--rsi-muted) !important;
+  }
+
+  .site-footer__wordmark,
+  .site-footer a {
+    color: #ffffff !important;
+  }
+
+  .site-footer .site-footer__attribution {
+    color: var(--rsi-faint) !important;
+  }
+
+  .next-stop.next-stop {
+    background-color: var(--rsi-panel) !important;
+    border: 1px solid var(--rsi-line) !important;
+    border-left: 3px solid var(--rsi-accent) !important;
+    border-radius: 6px !important;
+  }
+
+  .next-stop__kicker {
+    color: var(--rsi-accent) !important;
+  }
+
+  .next-stop__title {
+    color: #ffffff !important;
+  }
+
+  /* ── Back to top ───────────────────────────────────────────── */
+  .back-to-top.back-to-top {
+    background-color: var(--rsi-panel) !important;
+    color: var(--rsi-accent) !important;
+    border: 1px solid var(--rsi-line-strong) !important;
+    box-shadow: none !important;
+  }
+
+  /* ── Homepage: edition cards & bands ──────────────────────── */
+  .edition-card__name,
+  .edition-card__tagline {
+    color: #ffffff !important;
+  }
+
+  .edition-card__subtitle,
+  .edition-card__planet {
+    color: var(--rsi-muted) !important;
+  }
+
+  .feature-band__body,
+  .time-planner__inner {
+    color: var(--rsi-text) !important;
+  }
+
+  /* ── Misc: focus stays visible on dark ─────────────────────── */
+  a:focus-visible,
+  .phds-index__card:focus-visible {
+    outline-color: var(--rsi-accent) !important;
+  }
+}
