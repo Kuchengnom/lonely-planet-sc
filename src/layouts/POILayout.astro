@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/rsi-theme.css';
 import { getSystemTheme } from '../config/system-themes';
 import { PHDS_ORDER, SYSTEM_OVERVIEWS, getNextInSystem } from '../config/next-stops';
 import SystemHeader from '../components/SystemHeader.astro';
@@ -73,6 +74,9 @@ const nextStop = nextPhds
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&display=swap" rel="stylesheet" />
     <title>{pageTitle}</title>
   </head>
   <body>
