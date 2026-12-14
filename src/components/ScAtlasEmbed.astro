@@ -1,0 +1,215 @@
+---
+/**
+ * ScAtlasEmbed Component
+ *
+ * Interactive 3D map by SC Atlas (https://scatlas.gamers-fix.com), an
+ * unofficial fan tool. There is no official embed/API, so the map is
+ * credited visibly and only ever loaded on request:
+ *
+ * - embed=true (planet pages): click-to-load facade. No iframe exists in
+ *   the initial HTML — the map is heavy (GB-scale planet data), so it is
+ *   created by JS only after the visitor clicks "Load interactive map".
+ *   A plain external link is always offered alongside.
+ * - embed=false (moon pages, overviews): link card only.
+ *
+ * Driven from PlanetLayout via frontmatter: atlas_id (e.g. "stanton1"),
+ * atlas_embed (true for the iframe facade), atlas_name (display name when
+ * it differs from the page title, e.g. "Nyx I" on the Nyx overview) and
+ * atlas_note (optional honest caveat, e.g. PTU data).
+ *
+ * Styling is theme-neutral: text/borders derive from currentColor so the
+ * card works in the light mobile book look and the dark desktop RSI theme
+ * (src/styles/rsi-theme.css, >=769px). The load button uses the RSI accent
+ * when that theme defines it and the system colour otherwise, and takes
+ * the theme's chamfered HUD shape on desktop.
+ */
+
+interface Props {
+  atlasId: string;
+  name: string;
+  embed?: boolean;
+  note?: string;
+}
+
+const { atlasId, name, embed = false, note } = Astro.props;
+const atlasUrl = `https://scatlas.gamers-fix.com/?planet=${atlasId}`;
+---
+
+<section
+  class="sc-atlas"
+  data-sc-atlas
+  data-atlas-url={embed ? atlasUrl : undefined}
+  data-atlas-name={name}
+>
+  <h2 class="section-heading sc-atlas__heading" id="interactive-map">Interactive Map</h2>
+  <div class="sc-atlas__card">
+    <p class="sc-atlas__text">
+      Explore {name} in 3D — spin the globe, search points of interest and
+      scout your photo spots on the interactive map by
+      <a href={atlasUrl} target="_blank" rel="noopener noreferrer">SC Atlas</a>,
+      an unofficial fan tool.{note ? ` ${note}` : ''}
+    </p>
+
+    {embed ? (
+      <>
+        <div class="sc-atlas__facade" data-sc-atlas-facade>
+          <button type="button" class="sc-atlas__load" data-sc-atlas-load>
+            Load interactive map
+          </button>
+          <p class="sc-atlas__hint">
+            The map is heavy, so it only loads when you ask. Loading it
+            contacts the external site scatlas.gamers-fix.com.
+          </p>
+        </div>
+        <p class="sc-atlas__open">
+          Prefer a full screen?
+          <a href={atlasUrl} target="_blank" rel="noopener noreferrer">
+            Open {name} in SC Atlas &#8599;
+          </a>
+        </p>
+        <noscript>
+          <p class="sc-atlas__hint">
+            JavaScript is off, so the embedded map can&rsquo;t load here —
+            <a href={atlasUrl} target="_blank" rel="noopener noreferrer">
+              open {name} in SC Atlas
+            </a>
+            instead.
+          </p>
+        </noscript>
+      </>
+    ) : (
+      <p class="sc-atlas__open">
+        <a href={atlasUrl} target="_blank" rel="noopener noreferrer">
+          Open {name} in SC Atlas &#8599;
+        </a>
+      </p>
+    )}
+  </div>
+</section>
+
+<script>
+  // Click-to-load: the SC Atlas iframe is only created after the visitor
+  // asks for it, so no external request happens on page load.
+  document.querySelectorAll('[data-sc-atlas]').forEach((root) => {
+    const button = root.querySelector('[data-sc-atlas-load]');
+    const facade = root.querySelector('[data-sc-atlas-facade]');
+    if (!button || !facade) return;
+    button.addEventListener(
+      'click',
+      () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = root.getAttribute('data-atlas-url') ?? '';
+        iframe.title = `SC Atlas interactive 3D map of ${root.getAttribute('data-atlas-name')}`;
+        iframe.loading = 'lazy';
+        iframe.allowFullscreen = true;
+        iframe.className = 'sc-atlas__frame';
+        facade.replaceWith(iframe);
+      },
+      { once: true },
+    );
+  });
+</script>
+
+<style>
+  .sc-atlas {
+    margin-top: var(--space-10);
+  }
+
+  .sc-atlas__heading {
+    margin: 0 0 0.875rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .sc-atlas__card {
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-6);
+  }
+
+  .sc-atlas__text {
+    font-family: var(--font-body);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--space-4);
+  }
+
+  .sc-atlas__facade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    min-height: 320px;
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+    border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, currentColor 5%, transparent);
+  }
+
+  .sc-atlas__load {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.8rem 1.9rem;
+    border: 0;
+    border-radius: 26px;
+    background: var(--rsi-accent, var(--color-primary-600));
+    color: var(--rsi-accent-ink, #ffffff);
+    cursor: pointer;
+  }
+
+  .sc-atlas__load:hover {
+    filter: brightness(1.12);
+  }
+
+  .sc-atlas__load:focus-visible {
+    outline: 2px solid var(--rsi-accent, var(--color-primary-600));
+    outline-offset: 3px;
+  }
+
+  .sc-atlas__hint {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: var(--line-height-relaxed);
+    color: color-mix(in srgb, currentColor 72%, transparent);
+    margin: 0;
+    max-width: 34rem;
+  }
+
+  .sc-atlas__open {
+    font-family: var(--font-body);
+    margin: var(--space-4) 0 0;
+  }
+
+  /* The iframe is created by JS, so it carries no Astro scope attribute. */
+  :global(.sc-atlas__frame) {
+    display: block;
+    width: 100%;
+    height: min(75vh, 720px);
+    border: 0;
+    border-radius: var(--radius-xl);
+    background: #0a1d29;
+  }
+
+  /* Desktop RSI theme: chamfered HUD button, like .button in rsi-theme.css */
+  @media (min-width: 769px) {
+    .sc-atlas__load {
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      border-radius: 0;
+      text-transform: uppercase;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sc-atlas__card {
+      padding: var(--space-4);
+    }
+
+    .sc-atlas__facade {
+      min-height: 240px;
+      padding: var(--space-6) var(--space-4);
+    }
+  }
+</style>
