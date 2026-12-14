@@ -9,6 +9,7 @@ import VitalStats from '../components/VitalStats.astro';
 import ExplorerView from '../components/ExplorerView.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BackToTop from '../components/BackToTop.astro';
+import ScAtlasEmbed from '../components/ScAtlasEmbed.astro';
 
 interface Frontmatter {
   title: string;
@@ -24,6 +25,15 @@ interface Frontmatter {
   region?: string;
   explorer_author?: string;
   explorer_note?: string;
+  // SC Atlas (unofficial fan-made 3D map): atlas_id is the ?planet= value,
+  // e.g. "stanton1" (Hurston) or "stanton2c" (Yela). atlas_embed=true gives
+  // planet pages the click-to-load iframe; without it only a link card is
+  // shown (moons, system overviews). atlas_name overrides the display name
+  // when it differs from the page title (e.g. "Nyx I" on the Nyx overview).
+  atlas_id?: string;
+  atlas_embed?: boolean;
+  atlas_name?: string;
+  atlas_note?: string;
 }
 
 interface Props {
@@ -34,6 +44,7 @@ const {
   title, system, hero_image, lead,
   vitals_best_for, vitals_climate, vitals_hub, vitals_currency, vitals_ship,
   getting_there, region, explorer_author, explorer_note,
+  atlas_id, atlas_embed, atlas_name, atlas_note,
 } = Astro.props.frontmatter;
 
 const theme = getSystemTheme(system);
@@ -111,6 +122,14 @@ const nextStop = nextSystem
           <div class="main-attractions">
             <slot />
           </div>
+          {atlas_id && (
+            <ScAtlasEmbed
+              atlasId={atlas_id}
+              name={atlas_name ?? title}
+              embed={atlas_embed ?? false}
+              note={atlas_note}
+            />
+          )}
         </main>
 
         <aside class="page-sidebar">
