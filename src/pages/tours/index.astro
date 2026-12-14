@@ -1,6 +1,8 @@
 ---
 import '../../styles/global.css';
+import '../../styles/rsi-theme.css';
 import SystemHeader from '../../components/SystemHeader.astro';
+import ThemeInit from '../../components/ThemeInit.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const assetUrl = (p: string) => (p && !p.startsWith('http') ? `${base}${p.replace(/^\/+/, '')}` : p);
@@ -90,9 +92,13 @@ const entries = [
 <!doctype html>
 <html lang="en">
   <head>
+    <ThemeInit />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&display=swap" rel="stylesheet" />
     <title>Guided Tours — Lonely Planet Star Citizen</title>
   </head>
   <body>

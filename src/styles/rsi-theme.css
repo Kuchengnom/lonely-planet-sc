@@ -115,11 +115,11 @@ html[data-theme="dark"] .site-header a {
   color: #ffffff !important;
 }
 
-/* Homepage header CTA (Contribute pill). Smaller 6px cut: on this
 /* Homepage header CTA (Contribute). Filled, not outline: a clip-path
-html[data-theme="dark"] small outline button a 10px cut reads as corner brackets,
-html[data-theme="dark"] not a chamfered button. */ chamfer on a transparent 1px outline only cuts gaps into the border (no fill to show the diagonal),
-html[data-theme="dark"] so the button read as corner brackets. Filled accent shows the cut properly. */ .site-header__cta.site-header__cta {
+   chamfer on a transparent 1px outline only cuts gaps into the border
+   (no fill to show the diagonal), so the button read as corner
+   brackets. Filled accent shows the cut properly. */
+html[data-theme="dark"] .site-header__cta.site-header__cta {
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)) !important;
   border-radius: 0 !important;
   background: var(--rsi-accent) !important;
@@ -177,7 +177,8 @@ html[data-theme="dark"] .tour-hero::before {
 }
 
 /* Homepage hero: ::after, because the page's own ::before is the
-html[data-theme="dark"] dark overlay and wins the specificity tie (it loads later). */ .hero.hero::after {
+   dark overlay and wins the specificity tie (it loads later). */
+html[data-theme="dark"] .hero.hero::after {
   content: "";
   position: absolute;
   inset: 14px;
@@ -219,7 +220,8 @@ html[data-theme="dark"] .tour-hero__kicker {
 
 /* ── Buttons: chamfered (HUD Button pattern) ───────────────── */
 /* Colors are set inline by Button.astro, so the theme needs
-html[data-theme="dark"] !important here; clip-path makes the pill radius irrelevant. */ .button.button {
+   !important here; clip-path makes the pill radius irrelevant. */
+html[data-theme="dark"] .button.button {
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)) !important;
   border-radius: 0 !important;
   font-family: var(--font-display) !important;
@@ -567,4 +569,218 @@ html[data-theme="dark"] .mobile-nav__links a.is-active {
 html[data-theme="dark"] .mobile-nav__close:focus-visible,
 html[data-theme="dark"] .mobile-nav__links a:focus-visible {
   outline-color: var(--rsi-accent) !important;
+}
+
+/* ── Tours & Hidden Discoveries index pages ────────────────────
+   /tours/ and /phds/ render their own headers/cards (page-scoped
+   styles) plus PHDSIndex; the card panel rule above already covers
+   .phds-index__card, everything else those pages show is here. */
+html[data-theme="dark"] .tours-page__header {
+  border-bottom-color: var(--rsi-line) !important;
+}
+
+html[data-theme="dark"] .tours-page__subtitle,
+html[data-theme="dark"] .phds-page__subtitle {
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .tour-card.tour-card {
+  background-color: var(--rsi-panel) !important;
+  border: 1px solid var(--rsi-line) !important;
+  box-shadow: none !important;
+  color: var(--rsi-text) !important;
+}
+
+html[data-theme="dark"] .tour-card.tour-card:hover {
+  border-color: var(--rsi-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .tour-card__meta {
+  color: var(--rsi-faint) !important;
+}
+
+html[data-theme="dark"] .tour-card__teaser {
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .tour-card__ship {
+  color: var(--rsi-accent) !important;
+}
+
+/* PHDS page header keeps its stronger rule, in the accent */
+html[data-theme="dark"] .phds-page__header {
+  border-bottom-color: var(--rsi-accent) !important;
+}
+
+/* PHDSIndex filter bar */
+html[data-theme="dark"] .phds-index__filters {
+  border-bottom-color: var(--rsi-line) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn {
+  background: var(--rsi-panel-2) !important;
+  border-color: var(--rsi-line-strong) !important;
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn:hover {
+  background: var(--rsi-panel) !important;
+  border-color: var(--rsi-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--active {
+  background: var(--rsi-accent) !important;
+  border-color: var(--rsi-accent) !important;
+  color: var(--rsi-accent-ink) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rsi-accent) 35%, transparent) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn:focus-visible {
+  outline: 2px solid var(--rsi-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Difficulty pills: same hues as light, lightened to read on dark;
+   hover/active fills take dark ink so the label stays readable. */
+html[data-theme="dark"] .phds-index__filter-btn--easy {
+  background: color-mix(in srgb, #34d399 15%, transparent) !important;
+  border-color: #34d399 !important;
+  color: #34d399 !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--moderate {
+  background: color-mix(in srgb, #fbbf24 15%, transparent) !important;
+  border-color: #fbbf24 !important;
+  color: #fbbf24 !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--hard {
+  background: color-mix(in srgb, #f87171 15%, transparent) !important;
+  border-color: #f87171 !important;
+  color: #f87171 !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--extreme {
+  background: color-mix(in srgb, #c4b5fd 15%, transparent) !important;
+  border-color: #c4b5fd !important;
+  color: #c4b5fd !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--easy:hover,
+html[data-theme="dark"] .phds-index__filter-btn--easy.phds-index__filter-btn--active {
+  background: #34d399 !important;
+  color: var(--rsi-accent-ink) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--moderate:hover,
+html[data-theme="dark"] .phds-index__filter-btn--moderate.phds-index__filter-btn--active {
+  background: #fbbf24 !important;
+  color: var(--rsi-accent-ink) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--hard:hover,
+html[data-theme="dark"] .phds-index__filter-btn--hard.phds-index__filter-btn--active {
+  background: #f87171 !important;
+  color: var(--rsi-accent-ink) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-btn--extreme:hover,
+html[data-theme="dark"] .phds-index__filter-btn--extreme.phds-index__filter-btn--active {
+  background: #c4b5fd !important;
+  color: var(--rsi-accent-ink) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-label {
+  color: var(--rsi-faint) !important;
+}
+
+html[data-theme="dark"] .phds-index__filter-divider {
+  background: var(--rsi-line-strong) !important;
+}
+
+/* PHDSIndex card text (panel/border/hover already covered above) */
+html[data-theme="dark"] .phds-index__badge {
+  background: color-mix(in srgb, var(--rsi-accent) 16%, transparent) !important;
+  color: var(--rsi-accent) !important;
+}
+
+html[data-theme="dark"] .phds-index__badge--difficulty {
+  background: rgba(148, 184, 205, 0.14) !important;
+  color: var(--rsi-text) !important;
+}
+
+html[data-theme="dark"] .phds-index__card-teaser {
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .phds-index__card-location {
+  color: var(--rsi-faint) !important;
+}
+
+html[data-theme="dark"] .phds-index__placeholder {
+  background: linear-gradient(135deg, var(--rsi-panel), var(--rsi-panel-3)) !important;
+  color: var(--rsi-muted) !important;
+}
+
+/* Visited toggle under each card */
+html[data-theme="dark"] .phds-index__visited-toggle {
+  background: var(--rsi-panel-2) !important;
+  border-color: var(--rsi-line) !important;
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .phds-index__visited-toggle:hover,
+html[data-theme="dark"] .phds-index__visited-toggle:focus-visible {
+  background: var(--rsi-panel) !important;
+  border-color: var(--rsi-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .phds-index__visited-toggle[aria-pressed="true"] {
+  background: color-mix(in srgb, #4ade80 14%, var(--rsi-panel-2)) !important;
+  border-color: #4ade80 !important;
+  color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .phds-index__visited-toggle:focus-visible {
+  outline-color: var(--rsi-accent) !important;
+}
+
+/* Empty / no-results state */
+html[data-theme="dark"] .phds-index__empty {
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .phds-index__empty-icon {
+  color: var(--rsi-faint) !important;
+}
+
+html[data-theme="dark"] .phds-index__empty-heading {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .phds-index__empty-body {
+  color: var(--rsi-muted) !important;
+}
+
+html[data-theme="dark"] .phds-index__empty-reset {
+  background: var(--rsi-panel-2) !important;
+  border-color: var(--rsi-line-strong) !important;
+  color: var(--rsi-text) !important;
+}
+
+html[data-theme="dark"] .phds-index__empty-reset:hover {
+  background: var(--rsi-panel) !important;
+  border-color: var(--rsi-accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .phds-index__empty-reset:focus-visible {
+  outline: 2px solid var(--rsi-accent) !important;
+  outline-offset: 2px !important;
 }
