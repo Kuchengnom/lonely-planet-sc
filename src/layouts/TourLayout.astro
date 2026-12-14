@@ -4,6 +4,7 @@ import '../styles/rsi-theme.css';
 import { getSystemTheme } from '../config/system-themes';
 import { TOUR_ORDER, getNextInSystem } from '../config/next-stops';
 import SystemHeader from '../components/SystemHeader.astro';
+import ThemeInit from '../components/ThemeInit.astro';
 import Button from '../components/Button.astro';
 import ExplorerView from '../components/ExplorerView.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
@@ -71,6 +72,7 @@ const nextStop = nextTour
 <!doctype html>
 <html lang="en" data-system={theme}>
   <head>
+    <ThemeInit />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href={`${base}favicon.svg`} />

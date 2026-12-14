@@ -18,10 +18,10 @@
  * atlas_note (optional honest caveat, e.g. PTU data).
  *
  * Styling is theme-neutral: text/borders derive from currentColor so the
- * card works in the light mobile book look and the dark desktop RSI theme
- * (src/styles/rsi-theme.css, >=769px). The load button uses the RSI accent
- * when that theme defines it and the system colour otherwise, and takes
- * the theme's chamfered HUD shape on desktop.
+ * card works in the light book look and the dark RSI theme
+ * (src/styles/rsi-theme.css, html[data-theme="dark"]). The load button
+ * uses the RSI accent when that theme defines it and the system colour
+ * otherwise, and takes the theme's chamfered HUD shape while dark.
  */
 
 interface Props {
@@ -193,13 +193,11 @@ const atlasUrl = `https://scatlas.gamers-fix.com/?planet=${atlasId}`;
     background: #0a1d29;
   }
 
-  /* Desktop RSI theme: chamfered HUD button, like .button in rsi-theme.css */
-  @media (min-width: 769px) {
-    .sc-atlas__load {
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-      border-radius: 0;
-      text-transform: uppercase;
-    }
+  /* Dark RSI theme: chamfered HUD button, like .button in rsi-theme.css */
+  :global(html[data-theme='dark']) .sc-atlas__load {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    border-radius: 0;
+    text-transform: uppercase;
   }
 
   @media (max-width: 768px) {
