@@ -1,0 +1,56 @@
+---
+/**
+ * ThemeInit — decides light vs dark before first paint.
+ *
+ * Put this first in <head> on every page that loads rsi-theme.css.
+ * The dark look is scoped to html[data-theme="dark"] in that file;
+ * the light look is simply the theme not applying.
+ *
+ * Choice order:
+ *   1. the visitor's stored choice (localStorage "lpsc-theme",
+ *      set by ThemeToggle.astro)
+ *   2. the site default: desktop (>=769px) dark, mobile light —
+ *      the behaviour before the toggle existed.
+ *
+ * The inline script is parser-blocking on purpose: data-theme is
+ * set before the body renders, so there is no flash of the wrong
+ * look. The tiny <style> paints the canvas the right colour while
+ * the CSS bundle is still loading.
+ *
+ * No-JS: data-theme stays unset and every page renders light, at
+ * any width. (Before the toggle, no-JS desktop was dark via the
+ * media query; keeping that without JS would mean duplicating the
+ * whole dark stylesheet under a media query, so light is the
+ * no-JS fallback — the toggle needs JS anyway.)
+ */
+---
+
+<meta name="theme-color" content="#1e3a8a" />
+<style is:inline>
+  html {
+    background: #ffffff;
+  }
+  html[data-theme='dark'] {
+    background: #0a1d29;
+  }
+</style>
+<script is:inline>
+  (function () {
+    var theme = null;
+    try {
+      theme = localStorage.getItem('lpsc-theme');
+    } catch (e) {
+      /* storage unavailable (private mode etc.) — use the default */
+    }
+    if (theme !== 'dark' && theme !== 'light') {
+      theme = window.matchMedia('(min-width: 769px)').matches
+        ? 'dark'
+        : 'light';
+    }
+    document.documentElement.dataset.theme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#0a1d29' : '#1e3a8a');
+    }
+  })();
+</script>
